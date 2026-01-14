@@ -1,0 +1,33 @@
+Objects in Examination System Database:
+
+Tables:
+- branch: stores branches like Cairo, Alexandria.
+- department: departments under branches.
+- track: tracks inside departments.
+- intake: student intake years.
+- class: combines intake, track, branch.
+- account: user accounts (email, password, role).
+- student: students linked to accounts and classes.
+- instructor: instructors linked to accounts.
+- course: courses with description, max/min degree.
+- teachingassignment: mapping of class, course, instructor, year.
+- question: exam questions.
+- choice: multiple choices for MCQ.
+- exam: exam details.
+- examquestion: relation exam–question with degree.
+- studentexam: student exam participation.
+- studentanswer: answers submitted by students.
+
+Procedures:
+- addstudent: insert new student.
+- addquestion: insert new question.
+
+Function:
+- calculatestudentresult: calculate total from student answers.
+
+Views:
+- view_studentresults: shows student results.
+- view_instructorquestions: shows instructor questions.
+
+Trigger:
+- trg_checkexamdegree: prevents total degree > course maxdegree.

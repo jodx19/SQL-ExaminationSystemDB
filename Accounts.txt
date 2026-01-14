@@ -1,0 +1,5 @@
+Database Accounts:
+1. Email: admin@sys.com | Password: admin123 | Role: admin
+2. Email: manager@sys.com | Password: manager123 | Role: manager
+3. Email: instructor1@sys.com | Password: inst123 | Role: instructor
+4. Email: student1@sys.com | Password: stud123 | Role: student

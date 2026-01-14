@@ -1,0 +1,14 @@
+# Ignore SQL Server database files
+*.mdf
+*.ldf
+*.ndf
+
+# Ignore temporary / log / backup files
+*.bak
+*.trn
+*.log
+
+# Ignore system / editor files
+.DS_Store
+Thumbs.db
+*.tmp
