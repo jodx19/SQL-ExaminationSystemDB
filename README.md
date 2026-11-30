@@ -1,37 +1,58 @@
-# 📝 ITI Examination System (SQL Project)
+# Examination System Database (SQL Server)
 
-## 📌 Project Overview
+A T-SQL database design for an online examination system, built as a team project during the ITI program. It covers the schema, stored procedures, a function, views and a trigger.
 
-This project is a **SQL Server Examination Management System**, designed for ITI training.  
-It includes:
+## Team
 
-- Database with Filegroups (Data + Log + Large Objects).
-- Tables with Primary/Foreign Keys.
-- Indexes, Constraints, and Triggers.
-- Stored Procedures, Functions, and Views.
-- Role-based access control.
-- Backup script (daily).
+Mahmoud Mostafa, Ahmed Mostafa, Amr Mohamed, Ahmed Mohsen, Andrew Nasim.
 
-## 📂 Project Files
+## Schema
 
-- `ITIExamSystem.sql` → Full SQL script (DB + Tables + Data + Procedures + Functions + Views + Triggers + Backup).
-- `ERDMapping.jpg` → Database ERD diagram.
-- `ProjectDocumentation.docx` → Explanation and team notes.
+Sixteen tables:
 
-## 👨‍💻 Team Members
+| Area | Tables |
+| --- | --- |
+| Organization | `branch`, `department`, `track`, `intake`, `class` |
+| People | `account` (email and role), `student`, `instructor` |
+| Teaching | `course` (with min and max degree), `teachingassignment` (class, course, instructor, year) |
+| Exams | `question`, `choice` (options for multiple-choice questions), `exam`, `examquestion` (question degree within an exam) |
+| Results | `studentexam`, `studentanswer` |
 
-- Mahmoud Mostafa
-- Ahmed Mostafa
-- Amr Mohamed
-- Ahmed Mohsen
-- Andrew Nasim
+An ERD diagram is in [`ERDMapping.jpg`](ERDMapping.jpg).
 
+## Programmability
 
-## 🚀 How to Run
+| Object | Type | Purpose |
+| --- | --- | --- |
+| `addstudent` | Stored procedure | Insert a new student. |
+| `addquestion` | Stored procedure | Insert a new question for a course. |
+| `calculatestudentresult` | Function | Calculate a student's total from their answers. |
+| `view_studentresults` | View | Student results. |
+| `view_instructorquestions` | View | Questions grouped by instructor. |
+| `trg_checkexamdegree` | Trigger | Prevents an exam's total degree from exceeding the course maximum. |
 
-1. Open SQL Server Management Studio (SSMS).
-2. Run `ITIExamSystem.sql` script.
-3. Explore views, procedures, and functions.
-4. Use backup script to generate daily backups.
+## Repository contents
 
----
+| File | Description |
+| --- | --- |
+| `FullDatabase.sql` | Full database script. |
+| `Member1_Tables.sql` | Database and table definitions. |
+| `Member2_Procedures.sql` | Stored procedures. |
+| `Member3_FunctionsViewsTriggers.sql` | Function, views and trigger. |
+| `SQLQuery1.sql`, `TestQueries.docx` | Test queries. |
+| `Objects.txt` | List of database objects. |
+| `Accounts.txt` | Sample demo accounts for the role set (admin, manager, instructor, student). |
+| `ERDMapping.jpg` | ERD diagram. |
+| `ExamSys_Primary.mdf`, `ExamSys_ExamData.ndf`, `ExamSys_StudentResults.ndf`, `ExamSys_Log.ldf` | SQL Server database files. |
+| `SQL Server Project Requirements sheet.docx` | Project requirements. |
+
+## Run it
+
+1. Open SQL Server Management Studio (SSMS) or another SQL Server client.
+2. Run `FullDatabase.sql`, or run the three `Member*` scripts in order (tables, procedures, then functions, views and triggers).
+3. Query the views and call the procedures and function to explore the data.
+
+## Notes
+
+- The accounts in `Accounts.txt` are demo data for this training project only.
+- The `.mdf`, `.ndf` and `.ldf` files are raw SQL Server files, kept for reference.
